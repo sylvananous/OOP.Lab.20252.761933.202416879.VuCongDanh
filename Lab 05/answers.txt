@@ -1,0 +1,4 @@
+What happens when you don’t update for them to catch?
+Khi phương thức play() của các đối tượng Media ném ra ngoại lệ kiểm tra (checked exception là PlayerException) mà lớp Aims không thực hiện cập nhật mã nguồn để bắt (catch) hoặc chuyển tiếp (delegate / throws):
+Lỗi biên dịch (Compile-time Error): Chương trình sẽ lập tức bị lỗi biên dịch và không thể chạy được (Unhandled exception type PlayerException). Trình biên dịch Java bắt buộc lập trình viên phải xử lý cấu trúc try-catch hoặc khai báo throws ở chữ ký phương thức đối với tất cả các ngoại lệ thuộc nhóm Checked Exception.
+Nếu là Unchecked Exception (Ngoại lệ runtime): Chương trình vẫn biên dịch được, nhưng khi gặp đĩa lỗi (độ dài =< 0), ứng dụng sẽ bị sập đột ngột (crash), in ra một vết ngăn xếp (stack trace) màu đỏ trên Console và dừng toàn bộ tiến trình hoạt động của người dùng.
